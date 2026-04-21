@@ -5,6 +5,15 @@
     "moduleResolution": "bundler",
     "lib": ["ESNext"],
     "types": ["bun-types"],
+    "baseUrl": ".",
+    "paths": {
+      "@adapters/*": ["src/adapters/*"],
+      "@config/*": ["src/config/*"],
+      "@domain/*": ["src/domain/*"],
+      "@application/*": ["src/application/*"],
+      "@interfaces/*": ["src/interfaces/*"],
+      "@shared/*": ["src/shared/*"]
+    },
     "outDir": "./dist",
     "rootDir": "./src",
     "strict": true,

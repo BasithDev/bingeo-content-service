@@ -1,8 +1,3 @@
-/**
- * Environment Configuration
- * Centralized environment variable access
- */
-
 function getEnv(key: string, defaultValue?: string): string {
   const value = process.env[key] ?? defaultValue;
   if (value === undefined) {
@@ -31,4 +26,7 @@ export const config = {
   port: getEnvNumber('PORT', 3000),
   isProduction: getEnv('NODE_ENV', 'development') === 'production',
   isDevelopment: getEnv('NODE_ENV', 'development') === 'development',
+  databaseUrl: getEnv('databaseUrl', 'mongodb://localhost:27017/bingeo_content'),
+  redisUrl: getEnv('REDIS_URL', 'redis://localhost:6379'),
+  clientUrl: getEnv('CLIENT_URL', 'http://localhost:5173'),
 } as const;

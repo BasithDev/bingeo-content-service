@@ -30,6 +30,9 @@ spec:
               value: "http://otel-collector.bingeo-obs:4317"
             - name: OTEL_SERVICE_NAME
               value: "content-service"
+          envFrom:
+            - secretRef:
+                name: content-secrets
           livenessProbe:
             httpGet:
               path: /health
