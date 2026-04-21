@@ -1,10 +1,5 @@
-/**
- * Sample Domain Test
- * Demonstrates testing pure domain logic with Bun
- */
-
 import { describe, expect, it } from 'bun:test';
-import { err, ok } from './types.js';
+import { err, ok } from '@domain/shared/types';
 
 describe('Result type', () => {
   it('should create ok result', () => {
