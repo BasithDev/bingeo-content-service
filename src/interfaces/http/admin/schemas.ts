@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const DraftTypeSchema = z.enum(['movie', 'series', 'special']);
-export const DraftStatusSchema = z.enum(['draft', 'uploading', 'published']);
+export const DraftStatusSchema = z.enum(['draft', 'upcoming', 'uploaded', 'processing', 'ready']);
 
 export const CastMemberSchema = z.object({
   id: z.number().int(),
@@ -32,8 +32,23 @@ export const ContentDraftSchema = z.object({
   genres: z.array(z.string()).default([]),
   cast: z.array(CastMemberSchema).default([]),
   seasons: z.array(SeasonSchema).default([]),
-  posterUrl: z.string().url().optional(),
+  posterUrl: z.url().optional(),
+  thumbnailKey: z.string().optional(),
+  videoKey: z.string().optional(),
   status: DraftStatusSchema.default('draft'),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
+  createdAt: z.iso.datetime(),
+  updatedAt: z.iso.datetime(),
+});
+
+export const RequestUploadUrlSchema = z.object({
+  fileName: z.string().min(1),
+  contentType: z.string().min(1),
+});
+
+export const ConfirmUploadSchema = z.object({
+  videoKey: z.string().min(1),
+});
+
+export const ConfirmThumbnailSchema = z.object({
+  thumbnailKey: z.string().min(1),
 });

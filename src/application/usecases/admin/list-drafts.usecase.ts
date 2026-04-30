@@ -6,7 +6,11 @@ export interface IListDraftsExecutor {
 }
 
 export class ListDraftsUseCase implements IListDraftsExecutor {
-  constructor(private readonly repo: IContentDraftRepository) {}
+  private readonly repo: IContentDraftRepository;
+
+  constructor({ repo }: { repo: IContentDraftRepository }) {
+    this.repo = repo;
+  }
 
   async execute(): Promise<IContentDraft[]> {
     return this.repo.list();

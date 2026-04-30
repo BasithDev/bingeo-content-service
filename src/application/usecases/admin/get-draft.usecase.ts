@@ -7,7 +7,11 @@ export interface IGetDraftExecutor {
 }
 
 export class GetDraftUseCase implements IGetDraftExecutor {
-  constructor(private readonly repo: IContentDraftRepository) {}
+  private readonly repo: IContentDraftRepository;
+
+  constructor({ repo }: { repo: IContentDraftRepository }) {
+    this.repo = repo;
+  }
 
   async execute(id: string): Promise<IContentDraft> {
     const draft = await this.repo.findById(id);

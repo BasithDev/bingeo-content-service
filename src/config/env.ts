@@ -29,4 +29,11 @@ export const config = {
   databaseUrl: getEnv('databaseUrl', 'mongodb://localhost:27017/bingeo_content'),
   redisUrl: getEnv('REDIS_URL', 'redis://localhost:6379'),
   clientUrl: getEnv('CLIENT_URL', 'http://localhost:5173'),
+
+  // AWS S3
+  awsAccessKeyId: getEnv('AWS_ACCESS_KEY_ID', ''),
+  awsSecretAccessKey: getEnv('AWS_SECRET_ACCESS_KEY', ''),
+  awsRegion: getEnv('AWS_REGION', 'ap-south-1'),
+  s3BucketName: getEnv('S3_BUCKET_NAME', 'bingeo-media-assets'),
+  s3PresignedUrlExpiry: getEnvNumber('S3_PRESIGNED_URL_EXPIRY', 3600),
 } as const;

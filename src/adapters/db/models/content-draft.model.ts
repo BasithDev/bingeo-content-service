@@ -11,6 +11,8 @@ const ContentDraftSchema = new mongoose.Schema(
     cast: { type: Array, required: true, default: [] },
     seasons: { type: Array, required: true, default: [] },
     posterUrl: { type: String, required: false },
+    thumbnailKey: { type: String, required: false },
+    videoKey: { type: String, required: false },
     status: { type: String, required: true, default: 'draft' },
     createdAt: { type: String, required: true },
     updatedAt: { type: String, required: true },

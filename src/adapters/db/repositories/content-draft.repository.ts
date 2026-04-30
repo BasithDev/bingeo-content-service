@@ -1,4 +1,4 @@
-import type { IContentDraft } from '@domain/content/entities';
+import type { ContentStatus, IContentDraft } from '@domain/content/entities';
 import type { IContentDraftRepository } from '@domain/content/ports';
 import { ContentDraftModel } from '../models/content-draft.model';
 
@@ -19,5 +19,14 @@ export class MongooseContentDraftRepository implements IContentDraftRepository {
 
   async delete(id: string): Promise<void> {
     await ContentDraftModel.deleteOne({ id });
+  }
+
+  async updateStatus(id: string, status: ContentStatus, extra?: Partial<IContentDraft>): Promise<void> {
+    const update: Record<string, unknown> = {
+      status,
+      updatedAt: new Date().toISOString(),
+      ...extra,
+    };
+    await ContentDraftModel.updateOne({ id }, { $set: update });
   }
 }

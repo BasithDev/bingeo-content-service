@@ -6,7 +6,11 @@ export interface ISaveDraftExecutor {
 }
 
 export class SaveDraftUseCase implements ISaveDraftExecutor {
-  constructor(private readonly repo: IContentDraftRepository) {}
+  private readonly repo: IContentDraftRepository;
+
+  constructor({ repo }: { repo: IContentDraftRepository }) {
+    this.repo = repo;
+  }
 
   async execute(draft: IContentDraft): Promise<void> {
     await this.repo.upsert(draft);
