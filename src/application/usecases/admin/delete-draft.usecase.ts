@@ -5,7 +5,11 @@ export interface IDeleteDraftExecutor {
 }
 
 export class DeleteDraftUseCase implements IDeleteDraftExecutor {
-  constructor(private readonly repo: IContentDraftRepository) {}
+  private readonly repo: IContentDraftRepository;
+
+  constructor({ repo }: { repo: IContentDraftRepository }) {
+    this.repo = repo;
+  }
 
   async execute(id: string): Promise<void> {
     await this.repo.delete(id);

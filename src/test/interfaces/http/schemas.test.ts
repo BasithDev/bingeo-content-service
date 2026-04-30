@@ -21,10 +21,12 @@ describe('DraftTypeSchema', () => {
 });
 
 describe('DraftStatusSchema', () => {
-  it('should accept draft, uploading, published', () => {
+  it('should accept all valid content statuses', () => {
     expect(DraftStatusSchema.parse('draft')).toBe('draft');
-    expect(DraftStatusSchema.parse('uploading')).toBe('uploading');
-    expect(DraftStatusSchema.parse('published')).toBe('published');
+    expect(DraftStatusSchema.parse('upcoming')).toBe('upcoming');
+    expect(DraftStatusSchema.parse('uploaded')).toBe('uploaded');
+    expect(DraftStatusSchema.parse('processing')).toBe('processing');
+    expect(DraftStatusSchema.parse('ready')).toBe('ready');
   });
 
   it('should reject invalid status', () => {
@@ -111,11 +113,11 @@ describe('ContentDraftSchema', () => {
       cast: [{ id: 1, name: 'Actor', character: 'Hero', profilePath: '/img.jpg' }],
       seasons: [],
       posterUrl: 'https://example.com/poster.jpg',
-      status: 'published',
+      status: 'ready',
     };
     const result = ContentDraftSchema.parse(full);
     expect(result.plot).toBe('A great movie');
-    expect(result.status).toBe('published');
+    expect(result.status).toBe('ready');
     expect(result.cast).toHaveLength(1);
     expect(result.posterUrl).toBe('https://example.com/poster.jpg');
   });

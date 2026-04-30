@@ -12,6 +12,7 @@ spec:
     metadata:
       labels:
         app: content-service
+        type: api
       annotations:
         prometheus.io/scrape: "true"
         prometheus.io/port: "3003"

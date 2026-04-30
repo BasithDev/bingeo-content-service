@@ -6,7 +6,7 @@ import { config } from './config/env.js';
 import { app } from './interfaces/http/routes.js';
 import { logger } from './shared/logger';
 
-logger.info(`🚀 Content Service starting on port ${config.port}`);
+logger.info(`Content Service starting on port ${config.port}`);
 
 await connectMongo();
 

@@ -1,10 +1,15 @@
 import { describe, expect, it, mock, beforeEach } from 'bun:test';
+import type { ConfirmThumbnailUseCase } from '@application/usecases/admin/confirm-thumbnail.usecase';
+import type { ConfirmUploadUseCase } from '@application/usecases/admin/confirm-upload.usecase';
 import type { DeleteDraftUseCase } from '@application/usecases/admin/delete-draft.usecase';
 import type { GetDraftUseCase } from '@application/usecases/admin/get-draft.usecase';
 import type { ListDraftsUseCase } from '@application/usecases/admin/list-drafts.usecase';
+import type { MarkUpcomingUseCase } from '@application/usecases/admin/mark-upcoming.usecase';
+import type { RequestUploadUrlUseCase } from '@application/usecases/admin/request-upload-url.usecase';
+import type { RequestThumbnailUrlUseCase } from '@application/usecases/admin/request-thumbnail-url.usecase';
 import type { SaveDraftUseCase } from '@application/usecases/admin/save-draft.usecase';
 import { DomainError } from '@domain/shared/errors';
-import { AdminController } from '@interfaces/http/admin/handlers';
+import { AdminController } from '@interfaces/http/admin/controllers';
 import type { IContentDraft } from '@domain/content/entities';
 
 const mockDraft: IContentDraft = {
@@ -38,11 +43,30 @@ function createController() {
     execute: mock(() => Promise.resolve()),
   } as unknown as DeleteDraftUseCase;
 
-  const controller = new AdminController(listDraftsUC, getDraftUC, saveDraftUC, deleteDraftUC);
-  return { controller, listDraftsUC, getDraftUC, saveDraftUC, deleteDraftUC };
+  const markUpcomingUC = {
+    execute: mock(() => Promise.resolve(mockDraft)),
+  } as unknown as MarkUpcomingUseCase;
+
+  const requestUploadUrlUC = {
+    execute: mock(() => Promise.resolve({ uploadUrl: 'https://s3.example.com/upload', key: 'videos/draft-1/original/test.mp4' })),
+  } as unknown as RequestUploadUrlUseCase;
+
+  const confirmUploadUC = {
+    execute: mock(() => Promise.resolve(mockDraft)),
+  } as unknown as ConfirmUploadUseCase;
+
+  const requestThumbnailUrlUC = {
+    execute: mock(() => Promise.resolve({ uploadUrl: 'https://s3.example.com/upload-thumb', key: 'thumbnails/draft-1/test.jpg' })),
+  } as unknown as RequestThumbnailUrlUseCase;
+
+  const confirmThumbnailUC = {
+    execute: mock(() => Promise.resolve(mockDraft)),
+  } as unknown as ConfirmThumbnailUseCase;
+
+  const controller = new AdminController({ listDraftsUC, getDraftUC, saveDraftUC, deleteDraftUC, markUpcomingUC, requestUploadUrlUC, confirmUploadUC, requestThumbnailUrlUC, confirmThumbnailUC });
+  return { controller, listDraftsUC, getDraftUC, saveDraftUC, deleteDraftUC, markUpcomingUC, requestUploadUrlUC, confirmUploadUC, requestThumbnailUrlUC, confirmThumbnailUC };
 }
 
-// Helper: create a mock Hono context
 function mockContext(overrides: {
   param?: Record<string, string>;
   json?: () => Promise<unknown>;

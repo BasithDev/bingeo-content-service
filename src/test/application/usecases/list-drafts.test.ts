@@ -23,6 +23,7 @@ function makeRepo(data: IContentDraft[] = [mockDraft]): IContentDraftRepository 
     findById: mock(() => Promise.resolve(null)),
     upsert: mock(() => Promise.resolve()),
     delete: mock(() => Promise.resolve()),
+    updateStatus: mock(() => Promise.resolve()),
   };
 }
 

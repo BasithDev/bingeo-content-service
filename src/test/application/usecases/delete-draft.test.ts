@@ -8,6 +8,7 @@ function makeRepo(): IContentDraftRepository {
     findById: mock(() => Promise.resolve(null)),
     upsert: mock(() => Promise.resolve()),
     delete: mock(() => Promise.resolve()),
+    updateStatus: mock(() => Promise.resolve()),
   };
 }
 

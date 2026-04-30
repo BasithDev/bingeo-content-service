@@ -6,6 +6,7 @@ metadata:
 spec:
   selector:
     app: content-service
+    type: api
   ports:
     - port: 3003
       targetPort: 3003
